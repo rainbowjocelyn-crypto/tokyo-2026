@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF6">
+<title>東京・富士山 五天四夜｜12/10–12/14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFCF6;
+    --ink:#3E3A39;
+    --coral:#F2A497;
+    --yellow:#F6D27A;
+    --water:#A8D3E6;
+    --green:#B9DAA5;
+    --ink-soft:#6b6560;
+    --line:3px solid var(--ink);
+    --r-lg:26px;
+    --r-md:18px;
+    --r-sm:12px;
+    --shadow:5px 5px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Huninn","Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.65;
+    font-size:16px;
+    letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 紙張細紋 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(var(--ink) 0.5px, transparent 0.6px);
+    background-size:14px 14px;opacity:.045;
+  }
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 16px 72px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ============ 選單 ============ */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:var(--line);
+    margin:0 -16px 18px;
+    padding:8px 12px;
+    display:flex;gap:6px;justify-content:center;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;
+    text-decoration:none;
+    font-size:14px;
+    padding:6px 13px;
+    border:2.5px solid var(--ink);
+    border-radius:999px;
+    background:var(--paper);
+    transition:transform .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .nav a:active{transform:scale(.94)}
+  .nav a.on{background:var(--yellow)}
+  .nav .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);margin-right:6px;vertical-align:1px}
+
+  /* ============ 首頁 ============ */
+  .hero{
+    border:var(--line);border-radius:var(--r-lg);
+    background:var(--paper);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    margin-bottom:26px;
+  }
+  .hero-art{background:var(--water);border-bottom:var(--line);position:relative;overflow:hidden}
+  .hero-art svg{display:block;width:100%;height:auto}
+  .hero-body{padding:16px 18px 20px}
+  .kicker{
+    display:inline-block;font-size:12.5px;letter-spacing:.22em;
+    background:var(--green);border:2.5px solid var(--ink);border-radius:999px;
+    padding:2px 12px 2px 14px;margin-bottom:10px;
+  }
+  h1{font-size:30px;line-height:1.28;margin:0 0 6px;letter-spacing:.02em}
+  h1 .thin{font-size:19px;display:block;margin-top:2px;letter-spacing:.08em;color:var(--ink-soft)}
+  .dates{font-size:14.5px;color:var(--ink-soft);margin:0 0 16px}
+  .countdown{
+    border:2.5px dashed var(--ink);border-radius:var(--r-md);
+    padding:12px 10px 10px;background:#fff;
+  }
+  .cd-label{font-size:12.5px;letter-spacing:.2em;text-align:center;color:var(--ink-soft);margin-bottom:8px}
+  .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .cd-cell b{
+    display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .cd-cell span{font-size:11.5px;letter-spacing:.16em;color:var(--ink-soft)}
+  .cd-cell:nth-child(1) b{color:#c9705f}
+  .cd-cell:nth-child(2) b{color:#b8892f}
+  .cd-cell:nth-child(3) b{color:#4f8ba8}
+  .cd-cell:nth-child(4) b{color:#5f8a4a}
+  .cd-done{text-align:center;font-size:16px;padding:6px 0}
+
+  /* ============ 區塊標題 ============ */
+  section{scroll-margin-top:70px;margin-bottom:34px}
+  .sec-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+  .sec-head h2{font-size:21px;margin:0;letter-spacing:.04em}
+  .sec-head .bar{
+    flex:1;height:3px;background:var(--ink);border-radius:3px;opacity:.9;
+  }
+  .sec-head .badge{
+    font-size:11.5px;letter-spacing:.14em;border:2.5px solid var(--ink);
+    border-radius:999px;padding:1px 10px;background:var(--coral);
+  }
+
+  /* ============ 航班 ============ */
+  .flights{display:grid;gap:16px}
+  .ticket{
+    border:var(--line);border-radius:var(--r-lg);background:#fff;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .ticket-top{
+    background:var(--water);
+    padding:10px 16px;border-bottom:2.5px dashed var(--ink);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .ticket-top .airline{font-size:15px;letter-spacing:.06em}
+  .ticket-top .no{
+    font-size:13px;border:2.5px solid var(--ink);border-radius:8px;padding:0 9px;background:var(--paper);
+  }
+  .ticket-main{padding:14px 16px}
+  .route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+  .pt{text-align:center}
+  .pt .t{font-size:24px;letter-spacing:.02em;line-height:1.15}
+  .pt .ap{font-size:13px;color:var(--ink-soft)}
+  .pt .d{font-size:12px;color:var(--ink-soft)}
+  .mid{text-align:center;font-size:11.5px;color:var(--ink-soft);min-width:72px}
+  .mid .plane{font-size:18px;display:block;line-height:1}
+  .mid .dash{border-top:2.5px dotted var(--ink);margin:4px 0 2px}
+  .ticket-foot{
+    display:flex;justify-content:space-between;gap:10px;
+    padding:9px 16px 12px;font-size:12.5px;color:var(--ink-soft);
+    border-top:2.5px solid var(--ink);background:var(--paper);
+  }
+
+  /* ============ 日期切換 ============ */
+  .daytabs{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
+    margin-bottom:16px;
+  }
+  .daytab{
+    appearance:none;font-family:inherit;color:inherit;cursor:pointer;
+    border:2.5px solid var(--ink);border-radius:14px;background:#fff;
+    padding:7px 2px 6px;text-align:center;
+    transition:transform .14s ease, background .14s ease;
+  }
+  .daytab b{display:block;font-size:13px;letter-spacing:.03em}
+  .daytab span{display:block;font-size:10.5px;color:var(--ink-soft);letter-spacing:.02em}
+  .daytab:active{transform:scale(.95)}
+  .daytab[aria-selected="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink);transform:translateY(-1px)}
+  .daytab[aria-selected="true"] span{color:var(--ink)}
+
+  .day-theme{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-size:13.5px;margin:0 0 16px;color:var(--ink-soft)
+  }
+  .day-theme .pill{
+    border:2.5px solid var(--ink);border-radius:999px;padding:1px 11px;
+    background:var(--green);color:var(--ink);font-size:12.5px;
+  }
+
+  /* ============ 時間軸 ============ */
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:6px;bottom:6px;
+    width:3px;background:var(--ink);border-radius:3px;
+  }
+  .tl-item{position:relative;margin-bottom:14px}
+  .tl-item:last-child{margin-bottom:0}
+  .tl-item::before{
+    content:"";position:absolute;left:-27px;top:16px;
+    width:13px;height:13px;border-radius:50%;
+    background:var(--dot,var(--paper));border:3px solid var(--ink);
+    box-sizing:content-box;
+  }
+  .card{
+    border:var(--line);border-radius:var(--r-md);background:#fff;
+    padding:11px 13px 12px;
+    box-shadow:3px 3px 0 rgba(62,58,57,.9);
+  }
+  .card .row{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .card .time{
+    font-size:13px;font-variant-numeric:tabular-nums;
+    border:2.5px solid var(--ink);border-radius:8px;padding:0 7px;
+    background:var(--paper);line-height:1.5;flex:0 0 auto;
+  }
+  .card h3{font-size:16.5px;margin:0;line-height:1.5;flex:1 1 55%}
+  .tag{
+    font-size:11.5px;letter-spacing:.06em;
+    border:2.5px solid var(--ink);border-radius:999px;
+    padding:0 8px;line-height:1.6;flex:0 0 auto;
+  }
+  .must{
+    font-size:11.5px;letter-spacing:.08em;font-weight:700;
+    border:2.5px solid var(--ink);border-radius:8px;
+    padding:0 7px;background:var(--yellow);line-height:1.6;
+    transform:rotate(-2.5deg);display:inline-block;
+  }
+  .card .note{font-size:13px;color:var(--ink-soft);margin:7px 0 0;white-space:pre-line}
+  .card .addr{
+    font-size:12px;color:var(--ink-soft);margin:5px 0 0;
+    display:flex;gap:5px;align-items:flex-start;
+  }
+  .card .addr::before{content:"⌖";color:var(--ink);font-size:13px;line-height:1.4}
+  .card a.map{
+    display:inline-block;margin-top:8px;font-size:12px;text-decoration:none;
+    border:2.5px solid var(--ink);border-radius:999px;padding:1px 10px;
+    background:var(--water);
+  }
+
+  /* 切換動畫 */
+  .anim .tl-item{animation:pop .34s cubic-bezier(.2,1.4,.5,1) both}
+  @keyframes pop{
+    0%{opacity:0;transform:translateY(10px) scale(.97)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+  }
+
+  /* ============ 待辦 ============ */
+  .todo{
+    border:var(--line);border-radius:var(--r-lg);background:#fff;
+    padding:6px 4px;box-shadow:var(--shadow);
+  }
+  .todo label{
+    display:flex;align-items:center;gap:11px;
+    padding:11px 14px;cursor:pointer;
+    border-bottom:2.5px dashed rgba(62,58,57,.28);
+    font-size:15px;
+  }
+  .todo label:last-child{border-bottom:0}
+  .todo input{
+    appearance:none;-webkit-appearance:none;
+    width:23px;height:23px;flex:0 0 auto;
+    border:3px solid var(--ink);border-radius:7px;background:var(--paper);
+    position:relative;cursor:pointer;transition:background .15s ease;
+  }
+  .todo input:checked{background:var(--green)}
+  .todo input:checked::after{
+    content:"";position:absolute;left:6px;top:1px;
+    width:6px;height:12px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);
+    transform:rotate(40deg);
+  }
+  .todo input:checked + span{text-decoration:line-through;color:var(--ink-soft)}
+  .todo .hint{font-size:12px;color:var(--ink-soft);display:block;text-decoration:none!important}
+  .todo-group{
+    display:flex;align-items:center;gap:8px;
+    padding:13px 14px 7px;font-size:12.5px;letter-spacing:.16em;
+    color:var(--ink-soft);font-weight:700;
+  }
+  .todo-group::after{content:"";flex:1;height:2.5px;background:rgba(62,58,57,.28);border-radius:2px}
+  .todo-group:first-child{padding-top:9px}
+  .todo-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 14px 12px;font-size:12.5px;color:var(--ink-soft);
+    border-top:2.5px solid var(--ink);
+  }
+  .todo-foot button{
+    font-family:inherit;font-size:12px;color:inherit;cursor:pointer;
+    border:2.5px solid var(--ink);border-radius:999px;background:var(--paper);
+    padding:2px 12px;
+  }
+
+  /* ============ 刷卡攻略 ============ */
+  .cards{display:grid;gap:12px}
+  .ccard{
+    border:var(--line);border-radius:var(--r-lg);background:#fff;
+    padding:13px 15px 14px;box-shadow:var(--shadow);
+  }
+  .ccard.hero-card{background:#FFF8E7}
+  .ccard .chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .ccard .cname{font-size:16px;font-weight:700;margin:0}
+  .ccard .rate{
+    font-size:11.5px;border:2.5px solid var(--ink);border-radius:999px;
+    padding:0 9px;background:var(--green);white-space:nowrap;
+  }
+  .ccard .rate.weak{background:#fff}
+  .ccard .crole{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}
+  .ccard ul{margin:0;padding-left:18px;font-size:13px}
+  .ccard li{margin:2px 0}
+  .ccard .warn{
+    font-size:12px;margin:8px 0 0;padding:7px 10px;border-radius:10px;
+    background:#FDEBEA;border:2.5px dashed #C9705F;
+  }
+  .ccard .ok{background:#EEF7E9;border-color:#5F8A4A}
+
+  /* ============ 住宿 ============ */
+  .stays{display:grid;gap:14px}
+  .stay{
+    border:var(--line);border-radius:var(--r-lg);background:#fff;
+    padding:14px 15px;box-shadow:var(--shadow);
+    display:grid;gap:4px;
+  }
+  .stay .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .stay .night{
+    font-size:11.5px;border:2.5px solid var(--ink);border-radius:999px;
+    padding:0 9px;background:var(--coral);
+  }
+  .stay h3{font-size:16.5px;margin:2px 0 0;line-height:1.45;flex:1 1 auto}
+  .stay .sub{font-size:13px;color:var(--ink-soft);margin:0}
+  .stay .addr{font-size:12.5px;color:var(--ink-soft);margin:2px 0 0}
+  .stay .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .stay .kv span{
+    font-size:12px;border:2.5px solid var(--ink);border-radius:999px;
+    padding:0 9px;background:var(--paper);
+  }
+  .stay a{
+    justify-self:start;margin-top:9px;font-size:12.5px;text-decoration:none;
+    border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px;
+    background:var(--green);
+  }
+
+  footer{
+    text-align:center;font-size:11.5px;color:var(--ink-soft);
+    border-top:2.5px dashed rgba(62,58,57,.35);padding-top:16px;margin-top:8px;
+  }
+  footer .mark{font-size:15px;letter-spacing:.3em;color:var(--ink);display:block;margin-bottom:4px}
+
+  /* ============ 動態 ============ */
+  .cloud{animation:floaty 7s ease-in-out infinite}
+  .cloud.c2{animation-duration:9s;animation-delay:-2s}
+  .cloud.c3{animation-duration:8s;animation-delay:-4s}
+  .plane{animation:fly 11s ease-in-out infinite}
+  .sun{animation:pulse 6s ease-in-out infinite}
+  .fuji{animation:sway 10s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes floaty{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+  }
+  @keyframes fly{
+    0%,100%{transform:translate(0,0) rotate(0deg)}
+    50%{transform:translate(9px,-10px) rotate(-4deg)}
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);opacity:1}
+    50%{transform:scale(1.05);opacity:.9}
+  }
+  @keyframes sway{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.012)}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation:none!important;
+      transition:none!important;
+    }
+    .anim .tl-item{animation:none!important;opacity:1;transform:none}
+  }
+
+  @media (min-width:640px){
+    .wrap{padding:0 24px 80px}
+    h1{font-size:36px}
+    .hero-body{padding:20px 24px 24px}
+    .card{padding:13px 16px 14px}
+    .timeline{padding-left:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav" aria-label="頁面導覽">
+    <a href="#top" class="on"><span class="dot"></span>首頁</a>
+    <a href="#flights">航班</a>
+    <a href="#plan">行程</a>
+    <a href="#todo">確認</a>
+    <a href="#pay">刷卡</a>
+    <a href="#stay">住宿</a>
+  </nav>
+
+  <!-- ================= 首頁 ================= -->
+  <header class="hero" id="top">
+    <div class="hero-art">
+      <svg viewBox="0 0 720 300" role="img" aria-label="富士山、晴空塔與飛機的插圖">
+        <!-- 天空色塊 -->
+        <rect x="0" y="0" width="720" height="300" fill="#A8D3E6"/>
+        <!-- 太陽 -->
+        <g class="sun">
+          <circle cx="612" cy="66" r="34" fill="#F6D27A" stroke="#3E3A39" stroke-width="6"/>
+        </g>
+        <!-- 雲 -->
+        <g class="cloud" fill="#FFFCF6" stroke="#3E3A39" stroke-width="6" stroke-linejoin="round">
+          <path d="M78 84c-2-14 8-24 21-24 4-10 15-15 25-11 7-7 19-6 24 2 12-2 21 7 20 18 9 2 13 8 12 15H68c-1-6 3-11 10-12z"/>
+        </g>
+        <g class="cloud c2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="6" stroke-linejoin="round">
+          <path d="M470 44c-1-10 6-17 15-17 3-7 11-11 18-8 5-5 14-4 17 2 9-1 15 5 14 13 7 1 10 6 9 11h-67c-1-5 2-8 7-9z"/>
+        </g>
+        <!-- 富士山 -->
+        <g class="fuji">
+          <path d="M120 268 L300 96 L372 172 L404 150 L500 268 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M300 96 L338 134 L320 132 L330 150 L308 142 L300 160 L292 140 L268 148 L282 128 L262 128 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M120 268 L300 96 L372 172 L404 150 L500 268 Z" fill="none" stroke="#3E3A39" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M196 214 L240 258" stroke="#B9DAA5" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+          <path d="M410 214 L452 258" stroke="#B9DAA5" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+        </g>
+        <!-- 晴空塔 -->
+        <g stroke="#3E3A39" stroke-width="6" stroke-linejoin="round">
+          <path d="M566 268 L566 140 L580 92 L594 140 L594 268 Z" fill="#F2A497"/>
+          <path d="M580 92 L580 60" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="580" cy="54" r="7" fill="#F6D27A"/>
+          <rect x="556" y="168" width="48" height="20" rx="9" fill="#FFFCF6"/>
+          <path d="M566 214 h28" stroke-width="6"/>
+          <path d="M562 254 h36" stroke-width="6"/>
+        </g>
+        <!-- 鳥居 -->
+        <g stroke="#3E3A39" stroke-width="6" fill="#F2A497" stroke-linejoin="round">
+          <path d="M72 268 L72 206" />
+          <path d="M116 268 L116 206" />
+          <path d="M60 206 h68" />
+          <path d="M52 190 h84 l-6 14 H58 Z" />
+          <path d="M72 228 h44" fill="none"/>
+        </g>
+        <!-- 地面 -->
+        <path d="M0 268 H720" stroke="#3E3A39" stroke-width="7"/>
+        <path d="M0 268 H720 V300 H0 Z" fill="#B9DAA5"/>
+        <!-- 飛機 -->
+        <g transform="translate(430,92)">
+          <g class="plane">
+            <path d="M0 12 L40 0 L34 12 L46 18 L40 24 L28 18 L12 26 Z"
+                  fill="#FFFCF6" stroke="#3E3A39" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M-14 14 H4" stroke="#3E3A39" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7"/>
+          </g>
+        </g>
+        <!-- 小樹 -->
+        <g stroke="#3E3A39" stroke-width="5" stroke-linejoin="round">
+          <path d="M636 268 v-22" />
+          <circle cx="636" cy="234" r="16" fill="#B9DAA5"/>
+          <path d="M676 268 v-16" />
+          <circle cx="676" cy="242" r="11" fill="#F6D27A"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-body">
+      <span class="kicker">2026 WINTER</span>
+      <h1>東京・富士山
+        <span class="thin">五天四夜小旅行</span>
+      </h1>
+      <p class="dates">12/10（四）— 12/14（一）　星宇航空 JX800 / JX805</p>
+      <div class="countdown">
+        <div class="cd-label" id="cdLabel">距離出發還有</div>
+        <div class="cd-grid" id="cdGrid">
+          <div class="cd-cell"><b id="cd-d">–</b><span>天</span></div>
+          <div class="cd-cell"><b id="cd-h">–</b><span>時</span></div>
+          <div class="cd-cell"><b id="cd-m">–</b><span>分</span></div>
+          <div class="cd-cell"><b id="cd-s">–</b><span>秒</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 航班 ================= -->
+  <section id="flights">
+    <div class="sec-head">
+      <h2>航班</h2><span class="bar"></span><span class="badge">FLIGHT</span>
+    </div>
+    <div class="flights">
+
+      <article class="ticket">
+        <div class="ticket-top">
+          <span class="airline">星宇航空 STARLUX</span>
+          <span class="no">JX800</span>
+        </div>
+        <div class="ticket-main">
+          <div class="route">
+            <div class="pt">
+              <div class="t">08:25</div>
+              <div class="ap">桃園 TPE</div>
+              <div class="d">第一航廈・12/10</div>
+            </div>
+            <div class="mid">
+              <span class="plane">✈</span>
+              <div class="dash"></div>
+              <div>3 小時 10 分</div>
+            </div>
+            <div class="pt">
+              <div class="t">12:35</div>
+              <div class="ap">成田 NRT</div>
+              <div class="d">第二航廈・12/10</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-foot">
+          <span>經濟艙・國際線</span><span>座位 61A・61B</span>
+        </div>
+      </article>
+
+      <article class="ticket">
+        <div class="ticket-top" style="background:#F2A497">
+          <span class="airline">星宇航空 STARLUX</span>
+          <span class="no">JX805</span>
+        </div>
+        <div class="ticket-main">
+          <div class="route">
+            <div class="pt">
+              <div class="t">20:10</div>
+              <div class="ap">成田 NRT</div>
+              <div class="d">第二航廈・12/14</div>
+            </div>
+            <div class="mid">
+              <span class="plane">✈</span>
+              <div class="dash"></div>
+              <div>4 小時 10 分</div>
+            </div>
+            <div class="pt">
+              <div class="t">23:20</div>
+              <div class="ap">桃園 TPE</div>
+              <div class="d">第一航廈・12/14</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-foot">
+          <span>經濟艙・國際線</span><span>座位 61K・61J</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 行程 ================= -->
+  <section id="plan">
+    <div class="sec-head">
+      <h2>每日行程</h2><span class="bar"></span><span class="badge">5 DAYS</span>
+    </div>
+
+    <div class="daytabs" role="tablist" aria-label="選擇日期">
+      <button class="daytab" role="tab" data-day="1" aria-selected="true"><b>Day 1</b><span>12/10 四</span></button>
+      <button class="daytab" role="tab" data-day="2" aria-selected="false"><b>Day 2</b><span>12/11 五</span></button>
+      <button class="daytab" role="tab" data-day="3" aria-selected="false"><b>Day 3</b><span>12/12 六</span></button>
+      <button class="daytab" role="tab" data-day="4" aria-selected="false"><b>Day 4</b><span>12/13 日</span></button>
+      <button class="daytab" role="tab" data-day="5" aria-selected="false"><b>Day 5</b><span>12/14 一</span></button>
+    </div>
+
+    <p class="day-theme" id="dayTheme"></p>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ================= 確認清單 ================= -->
+  <section id="todo">
+    <div class="sec-head">
+      <h2>確認清單</h2><span class="bar"></span><span class="badge">CHECK</span>
+    </div>
+    <div class="todo" id="todoList"></div>
+  </section>
+
+  <!-- ================= 住宿 ================= -->
+  <section id="stay">
+    <div class="sec-head">
+      <h2>住宿</h2><span class="bar"></span><span class="badge">STAY</span>
+    </div>
+    <div class="stays">
+
+      <article class="stay">
+        <div class="top"><span class="night">12/10 一晚</span></div>
+        <h3>OMO3 淺草 by 星野集團</h3>
+        <p class="sub">房型 YOSE 特大號臥室・已付款</p>
+        <p class="addr">1-15-5 花川戶，台東區，東京</p>
+        <div class="kv"><span>TWD 6,100</span><span>近淺草寺</span><span>地鐵淺草站</span></div>
+        <a href="https://hoshinoresorts.com/zh_tw/hotels/omo3asakusa/" target="_blank" rel="noopener">飯店網站 →</a>
+      </article>
+
+      <article class="stay">
+        <div class="top"><span class="night" style="background:#B9DAA5">12/11 一晚</span></div>
+        <h3>富士山度假飯店</h3>
+        <p class="sub">報名費含住宿・已刷卡 TWD 9,600</p>
+        <p class="addr">山梨縣南都留郡富士河口湖町船津 2192</p>
+        <div class="kv"><span>河口湖畔</span><span>馬拉松會場</span></div>
+        <a href="https://zh-tw.fujisanresort.com/" target="_blank" rel="noopener">飯店網站 →</a>
+      </article>
+
+      <article class="stay">
+        <div class="top"><span class="night" style="background:#A8D3E6">12/12–12/14 兩晚</span></div>
+        <h3>JR 東日本 HOTEL METS PREMIER 秋葉原</h3>
+        <p class="sub">官網訂房・日幣 75,950 円</p>
+        <p class="addr">1-17-4 外神田，千代田區，東京</p>
+        <div class="kv"><span>秋葉原站直結</span><span>12/14 退房</span></div>
+        <a href="https://www.hotelmets.jp/tw/akihabara/" target="_blank" rel="noopener">飯店網站 →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 刷卡攻略 ================= -->
+  <section id="pay">
+    <div class="sec-head">
+      <h2>刷卡攻略</h2><span class="bar"></span><span class="badge">PAY</span>
+    </div>
+    <p style="font-size:13px;color:var(--ink-soft);margin:-6px 0 14px">
+      回饋率為未扣 1.5% 國外交易手續費；括號內是淨回饋。
+    </p>
+
+    <div class="cards">
+
+      <article class="ccard hero-card">
+        <div class="chead">
+          <h3 class="cname">玉山 熊本熊卡</h3>
+          <span class="rate">指定店 8.5%（淨 7.0%）</span>
+        </div>
+        <p class="crole">主力．指定日本商店就刷這張</p>
+        <ul>
+          <li>藥妝：松本清、唐吉軻德、大國藥妝</li>
+          <li>餐飲：一蘭拉麵、鳥貴族、壽司郎、藏壽司、松屋、SUKIYA</li>
+          <li>購物：無印良品、UNIQLO、GU、Montbell、Alpen</li>
+          <li>交通：JR 鐵路購票、Suica／PASMO／ICOCA 儲值</li>
+          <li>樂園：迪士尼、哈利波特影城、吉伊卡哇樂園</li>
+        </ul>
+        <p class="warn">
+          ⚠️ 一般消費只有 2.5%（淨 1.0%），非清單店家別刷。<br>
+          ⚠️ 加碼 6% 每期上限 500 元 → 約 NT$8,333 封頂。<br>
+          ⚠️ 排除百貨公司／車站／美食街內的店（帳單名稱判不出來就不算）。
+        </p>
+      </article>
+
+      <article class="ccard">
+        <div class="chead">
+          <h3 class="cname">富邦 J 卡</h3>
+          <span class="rate">實體 6%（淨 4.5%）</span>
+        </div>
+        <p class="crole">副卡．清單外的消費全用它</p>
+        <ul>
+          <li>日韓泰一般消費 3% 無上限（淨 1.5%）</li>
+          <li>單筆滿 NT$1,000 且完成登錄 → 加碼至 6%（淨 4.5%）</li>
+          <li>加碼上限 1,000 元／戶／季</li>
+          <li>Apple Pay 綁 J 卡儲值 Suica／PASMO／ICOCA → 最高 10%</li>
+        </ul>
+        <p class="warn ok">
+          ✅ 這趟主要刷：<br>
+          ・焼肉あぶる。池袋店（不在玉山清單）<br>
+          ・淺草 5 間點心小店、橫濱午餐、百貨美食街<br>
+          ・モンベル 池袋東武 5F（百貨內，玉山不認）
+        </p>
+        <p class="warn">
+          ⚠️ 加碼要登錄，且有每月名額。Q4 的 12 月場次是 12/20 16:00 才開放 —
+          <b>出發前先去 Fubon+ App 確認 Q4 已登錄成功</b>，沒登錄只有 3%。
+        </p>
+      </article>
+
+      <article class="ccard">
+        <div class="chead">
+          <h3 class="cname">國泰 CUBE 卡</h3>
+          <span class="rate weak">趣旅行 3%（淨 1.5%）</span>
+        </div>
+        <p class="crole">備援．前兩張刷不過或額度用完時用</p>
+        <ul>
+          <li>切換「趣旅行」→ 日本實體 3%（Level 2）／3.3%（Level 3 財管 VIP）</li>
+          <li>或切「固定回饋」→ 海外實體 2.5%，不用天天切</li>
+          <li>CUBE App 內有日本指定商店優惠券可領（BicCamera、藥妝最高 9%）</li>
+        </ul>
+        <p class="warn">
+          ⚠️ 切換權益以「當日 00:00 起」的消費計算，記得當天先切再刷。<br>
+          ⚠️ 若已切「固定回饋」，到 12/31 前不能再切其他方案。
+        </p>
+      </article>
+
+    </div>
+
+    <div class="todo" style="margin-top:14px">
+      <label>
+        <input type="checkbox" data-id="pay-esun">
+        <span>玉山熊本熊卡：日本消費活動登錄
+          <span class="hint">✅ 已於 12/06 完成登錄（8.5% 生效中）</span>
+        </span>
+      </label>
+      <label>
+        <input type="checkbox" data-id="pay-fubon">
+        <span>富邦 J 卡：確認 Q4 日韓泰加碼已登錄
+          <span class="hint">Fubon+ App → 優惠 → 活動登錄</span>
+        </span>
+      </label>
+      <label>
+        <input type="checkbox" data-id="pay-cube">
+        <span>CUBE App：下載日本商店優惠券＋當天切「趣旅行」
+          <span class="hint">切換後當日 00:00 起生效</span>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mark">東京・富士山</span>
+    行程資料整理自 Notion 旅遊筆記｜12/10–12/14 2026
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 行程資料 ---------- */
+  const DAYS = {
+    1:{theme:"淺草食べ歩き・晴空塔夜景", date:"12/10（四）", color:"#F2A497"},
+    2:{theme:"河口湖・淺間神社絕景", date:"12/11（五）", color:"#A8D3E6"},
+    3:{theme:"河口湖馬拉松・回東京", date:"12/12（六）", color:"#B9DAA5"},
+    4:{theme:"池袋・秋葉原", date:"12/13（日）", color:"#F6D27A"},
+    5:{theme:"史努比・橫濱・回家", date:"12/14（一）", color:"#F2A497"}
+  };
+
+  const PLANS = [
+    /* ===== Day 1 淺草食べ歩き → 晴空塔（全程步行） ===== */
+    {d:1,t:"05:00",title:"出發！桃園機場",tag:"出發",type:"start",note:"第一航廈・辦理登機\n星宇 JX800 08:25 起飛",must:false},
+    {d:1,t:"08:25",title:"✈️ 飛往成田機場",tag:"飛機",type:"plane",note:"飛行 3 小時 10 分，12:35 抵達第二航廈\n落地開漫遊：中華電信 10G／台灣大哥大 10G（已購）",must:false},
+    {d:1,t:"13:30",title:"特急 → OMO3 淺草",tag:"電車",type:"train",addr:"1-15-5 花川戶，台東區，東京",note:"京成押上線，青砥轉乘，約 35–40 分",must:false},
+    {d:1,t:"14:15",title:"飯店寄放行李",tag:"飯店",type:"walk",note:"OMO3 淺草 by 星野集團\n辦手續、寄行李，換好走的鞋\n↓ 以下全部步行，一圈約 2.5 km",must:false},
+
+    {d:1,t:"14:45",title:"雷門・仲見世通",tag:"散步",type:"walk",addr:"2-3-1 淺草，台東區，東京",note:"飯店步行約 10 分\n先拍雷門大燈籠",must:true},
+    {d:1,t:"14:55",title:"淺草 蛸たこ×ころも兄弟",tag:"散步",type:"walk",addr:"1-32-11 淺草，台東區，東京",note:"現做たこせん（賞味 3 分）\n營業 11:00–18:00・淺草站 6 號出口旁",must:false},
+    {d:1,t:"15:15",title:"カヌレとアイス 淺草店",tag:"散步",type:"walk",addr:"1-29-4 淺草，台東區，東京",note:"可麗露＋冰淇淋\n營業 10:30–19:00・新仲見世通り",must:false},
+    {d:1,t:"15:35",title:"淺草寺 本堂參拜",tag:"散步",type:"walk",addr:"2-3-1 淺草，台東區，東京",note:"香爐、御守、抽籤\n順路兩津勘吉踩點",must:true},
+    {d:1,t:"16:00",title:"淺草メンチ",tag:"散步",type:"walk",addr:"2-3-3 淺草，台東區，東京",note:"傳法院通名物炸肉餅（400 円）\n營業 10:00–19:00・賣完提早收",must:true},
+    {d:1,t:"16:25",title:"HOKKAIDO MILK BAR 淺草",tag:"散步",type:"walk",addr:"2-7-13 淺草，台東區，東京",note:"⚠️ 只到 17:00\n北海道牛奶冰淇淋・奧淺草",must:false},
+    {d:1,t:"16:45",title:"壽々喜園 淺草本店",tag:"散步",type:"walk",addr:"3-4-3 淺草，台東區，東京",note:"⚠️ 只到 17:00（不定休）\n世界最濃抹茶冰淇淋 No.7",must:true},
+    {d:1,t:"17:10",title:"隅田公園・吾妻橋",tag:"散步",type:"walk",note:"沿河散步回淺草站方向\n拍晴空塔＋金色朝日啤酒雲",must:false},
+
+    {d:1,t:"17:42",title:"東武線 → とうきょうスカイツリー",tag:"電車",type:"train",note:"東武スカイツリーライン・各停\n淺草 17:42 發 → とうきょうスカイツリー 17:45 著（3 分）\n約每 10 分一班（下一班 17:52）\n淺草站 5 號月台",must:false},
+    {d:1,t:"18:00",title:"晴空塔周邊晚餐",tag:"晚餐",type:"meal",note:"Solamachi 3F 餐廳街\n先吃，避開 20:00 進場人潮",must:false},
+    {d:1,t:"20:00",title:"晴空塔 夜景",tag:"地鐵",type:"metro",addr:"1-1-2 押上，墨田區，東京",note:"已購票 20:00 場次\n天望甲板 350m＋天望回廊 450m",must:true},
+    {d:1,t:"21:30",title:"回 OMO3 淺草",tag:"電車",type:"train",note:"東武線 1 站 3 分\n或沿隅田川步行 20 分",must:false},
+
+    /* ===== Day 2 河口湖（UBER＋步行） ===== */
+    {d:2,t:"07:30",title:"飯店早餐",tag:"早餐",type:"meal",note:"OMO3 淺草・吃飽再出發",must:false},
+    {d:2,t:"09:00",title:"淺草 → 新宿",tag:"電車",type:"train",note:"銀座線 淺草→神田（5 分）\n轉 JR 中央線快速 神田→新宿（12 分）\n約 25 分，09:30 前抵新宿",must:false},
+    {d:2,t:"10:30",title:"富士回遊 15 号 → 河口湖",tag:"電車",type:"train",note:"新宿 10:30 發 → 河口湖 12:24 著\n1 小時 54 分・全車指定席\n停：立川 10:54／八王子 11:02／大月 11:28／下吉田 12:12",must:true},
+    {d:2,t:"12:35",title:"午餐 ほうとう不動",tag:"午餐",type:"walk",addr:"3631-2 船津，富士河口湖町",note:"名物不動ほうとう・11:00–19:00\n河口湖駅步行約 5 分",must:false},
+    {d:2,t:"13:30",title:"UBER 回飯店放行李",tag:"UBER",type:"bus",addr:"2192 船津，富士河口湖町",note:"富士山度假飯店\nUBER 約 5 分（步行約 15 分）\n放行李、上洗手間再出門",must:false},
+    {d:2,t:"14:00",title:"UBER 出發・開始跑景點",tag:"UBER",type:"bus",note:"↓ 以下以 UBER 移動＋短程步行\n山區叫車稍慢，每段預留 5 分叫車",must:false},
+
+    {d:2,t:"14:15",title:"FUJIYAMA COOKIE",tag:"散步",type:"walk",addr:"1165-1 淺川，富士河口湖町",note:"⚠️ 12–3 月 10:00–16:00（只到 16:00）\n所以排第一站\n富士山造型餅乾伴手禮\n定休：每月第 2、第 4 個週二",must:false},
+    {d:2,t:"14:45",title:"UBER → 河口淺間神社",tag:"UBER",type:"bus",note:"車程約 15 分",must:false},
+    {d:2,t:"15:00",title:"河口淺間神社・天空の鳥居",tag:"散步",type:"walk",addr:"1 河口，富士河口湖町",note:"★ 最想去 1\n參拜 9:00–16:00・協力金 100 円（先備零錢）\n停車場走斜坡上去約 5 分到遙拜所\n一組拍照約 3 分・禁止腳架",must:true},
+    {d:2,t:"15:45",title:"UBER → 新倉富士淺間神社",tag:"UBER",type:"bus",note:"車程約 10–15 分",must:false},
+    {d:2,t:"16:00",title:"新倉富士淺間神社・忠靈塔",tag:"散步",type:"walk",addr:"2-4-1 淺間，富士吉田市",note:"★ 最想去 2\n境內 24 小時開放（社務所 9:00–16:00）\n398 階石階上忠靈塔，單程 10–15 分\n五重塔＋富士山經典構圖\n⚠️ 12 月日落約 16:35，上去會偏暗",must:true},
+    {d:2,t:"16:45",title:"富士吉田本町商店街",tag:"散步",type:"walk",addr:"下吉田本町，富士吉田市",note:"★ 依你要求・安排最後一站\n「富士みち」直線正對富士山的商店街\n街道 24 小時，但店家多 17:00 前關\n神社步行約 5–8 分",must:true},
+    {d:2,t:"17:30",title:"晚餐・回飯店",tag:"晚餐",type:"meal",note:"下吉田／河口湖站周邊用餐\nUBER 回飯店約 15–20 分\n早點休息，隔天 05:00 起床",must:false},
+
+    /* ===== Day 3 馬拉松 → 高速巴士回東京 ===== */
+    {d:3,t:"05:00",title:"起床",tag:"起床",type:"start",note:"整理裝備、貼號碼布、確認寄物袋",must:false},
+    {d:3,t:"05:30",title:"早餐",tag:"早餐",type:"meal",note:"賽前 2 小時吃完・清淡為主\n吃完與師父會合",must:false},
+    {d:3,t:"07:00",title:"大會報到",tag:"活動",type:"event",note:"會場報到、寄物、暖身\n確認自己的起跑分區",must:true},
+    {d:3,t:"08:30",title:"河口湖馬拉松 4km",tag:"活動",type:"event",note:"報名費已含住宿\n完賽後領完賽禮",must:true},
+    {d:3,t:"10:30",title:"完賽・回飯店",tag:"散步",type:"walk",note:"回飯店沖洗、收行李",must:false},
+    {d:3,t:"11:00",title:"Check-out",tag:"飯店",type:"walk",note:"11:00 退房\n行李先寄放櫃檯或直接帶去車站",must:false},
+    {d:3,t:"12:00",title:"河口湖駅 集合",tag:"巴士",type:"bus",addr:"3641 船津，富士河口湖町",note:"高速巴士建議提前 30 分到站\n確認月台與行李置放位置",must:false},
+    {d:3,t:"12:30",title:"高速巴士 → Busta 新宿",tag:"巴士",type:"bus",note:"河口湖駅 12:30 發 → Busta 新宿 14:15 著\n1 小時 45 分・直達\n座位 03D SIOUPING WANG／03C CHENGRUI SUN\n乘車券先存手機",must:true},
+    {d:3,t:"14:20",title:"Busta 新宿 → 秋葉原",tag:"電車",type:"train",note:"JR 中央線 → 御茶ノ水轉総武線\n約 20 分，14:45 前抵秋葉原",must:false},
+    {d:3,t:"15:00",title:"HOTEL METS PREMIER 秋葉原 Check-in",tag:"飯店",type:"walk",addr:"1-17-4 外神田，千代田區，東京",note:"秋葉原站直結\n放行李、休息約 2 小時",must:false},
+    {d:3,t:"17:05",title:"地鐵 → 神田 松屋 蕎麥麵",tag:"電車",type:"train",addr:"1-13 神田須田町，千代田區",note:"秋葉原→神田：JR 山手／京浜東北 1 站 2 分\n（步行也只要 15 分）\n創業 1884 年・週日一休息・週二至五 11:00–20:30\n⚠️ 12/12 是週六，出發前先確認有沒有開\n沒開就改吃神田／秋葉原站周邊",must:false},
+    {d:3,t:"18:30",title:"地鐵 → 東京聖誕市集（芝公園）",tag:"地鐵",type:"metro",addr:"3-2 芝公園，港區",note:"神田→大門：都営淺草線 直通約 8 分\n大門站 A6 出口步行 10 分\n約 19:00 抵達會場",must:true},
+    {d:3,t:"20:30",title:"回秋葉原飯店",tag:"地鐵",type:"metro",note:"大門→秋葉原：都営淺草線→淺草橋轉総武線\n約 20 分",must:false},
+
+    /* ===== Day 4 池袋一日（全部地鐵） ===== */
+    {d:4,t:"08:00",title:"飯店早餐",tag:"早餐",type:"meal",note:"HOTEL METS 秋葉原",must:false},
+    {d:4,t:"09:00",title:"地鐵 → 東京火災博物館",tag:"地鐵",type:"metro",addr:"3-10-10 四谷，新宿區",note:"秋葉原→御茶ノ水（JR 2 分）\n轉中央線 御茶ノ水→四谷（5 分）\n四谷站步行 5 分・約 09:20 到",must:false},
+    {d:4,t:"09:30",title:"東京火災博物館",tag:"參觀",type:"metro",note:"09:30–17:00・週一公休\n預計停留 1.5–2 小時\n（消防車、直升機、體驗區）",must:true},
+    {d:4,t:"11:35",title:"地鐵 → 池袋",tag:"地鐵",type:"metro",note:"四谷→池袋：丸ノ内線 直達約 15 分\n約 11:55 到池袋",must:false},
+    {d:4,t:"12:00",title:"午餐 らーめん 鴨to葱 池袋店",tag:"午餐",type:"walk",addr:"1-28-1 南池袋，豐島區・LINKS 8F",note:"池袋站東口直結，南改札步行 1 分\n熱門店會排隊，抓 60–75 分",must:false},
+    {d:4,t:"13:20",title:"池袋太陽城・採買",tag:"散步",type:"walk",addr:"3-1 東池袋，豐島區",note:"池袋站東口步行約 8–10 分\nちいかわパーク（Annex B1・10:00–21:00）\nポケモンセンターメガトウキョー（10:00–20:00）",must:true},
+    {d:4,t:"15:00",title:"サンシャイン水族館",tag:"參觀",type:"metro",addr:"3-1 東池袋，豐島區・World Import Mart 頂樓",note:"⚠️ 秋冬 10:00–18:00（最終入場 17:30）\n天空企鵝、水母區\n預計停留 1.5 小時",must:false},
+    {d:4,t:"16:40",title:"サンシャイン60展望台 てんぼうパーク",tag:"參觀",type:"metro",addr:"3-1 東池袋，豐島區・60F",note:"11:00–21:00（最終入場 20:30）\n海拔 251m 看富士山＋東京夜景\n停留約 40 分",must:false},
+    {d:4,t:"17:30",title:"移動 → 東武百貨店 池袋",tag:"散步",type:"walk",note:"太陽城→池袋站西口 步行約 12 分\n西口直結東武百貨店",must:false},
+    {d:4,t:"17:45",title:"モンベル 池袋東武店",tag:"購物",type:"walk",addr:"1-1-25 西池袋，豐島區・東武百貨店 池袋店 5F",note:"⚠️ 只到 19:00（10:00–19:00・不定休）\n所以插在晚餐前\n5F 9・10 番地・車站直結\n抓 65 分鐘採買",must:true},
+    {d:4,t:"18:55",title:"步行 → 焼肉あぶる。池袋店",tag:"散步",type:"walk",addr:"1-1-5 池袋，豐島區・村田ビル 1F",note:"東武百貨店→西口 步行約 3–5 分",must:false},
+    {d:4,t:"19:30",title:"晚餐 焼肉あぶる。池袋店",tag:"晚餐",type:"meal",addr:"1-1-5 池袋，豐島區・村田ビル 1F",note:"★ 已定位 19:30（5 位）\n黑毛和牛 A5・17:00–23:00（L.O. 22:30）\n用餐約 1.5–2 小時",must:true},
+    {d:4,t:"21:20",title:"地鐵 → 回秋葉原飯店",tag:"地鐵",type:"metro",note:"池袋→秋葉原：JR 山手線 約 16 分\n約 21:40 抵飯店",must:false},
+
+    /* ===== Day 5 史努比 → 橫濱 → 東京車站 → 成田 ===== */
+    {d:5,t:"08:00",title:"飯店早餐",tag:"早餐",type:"meal",note:"HOTEL METS 秋葉原",must:false},
+    {d:5,t:"08:45",title:"Check-out・行李寄飯店",tag:"飯店",type:"walk",note:"先退房，大件行李寄 HOTEL METS 櫃檯\n下午回秋葉原順路取（車站直結，約 5–7 分）\n只背輕便背包出門",must:false},
+    {d:5,t:"09:10",title:"地鐵 → 南町田グランベリーパーク",tag:"電車",type:"train",note:"秋葉原→渋谷：JR 山手線 約 30 分\n轉東急田園都市線 渋谷→南町田 約 35 分\n共約 70 分・10:20 到",must:false},
+    {d:5,t:"10:30",title:"東京史努比博物館",tag:"參觀",type:"metro",addr:"3-1-4 鶴間，町田市",note:"⚠️ 週一 10:00–18:00（最終入館 17:30）\n南町田グランベリーパーク站步行 4 分\n⚠️ 12/14 是週一 → 出發前先確認開館\n停留約 1.5 小時",must:true},
+    {d:5,t:"12:05",title:"電車 → 橫濱",tag:"電車",type:"train",note:"南町田→長津田（田園都市線 5 分）\n轉橫浜線 長津田→橫浜 約 25 分\n共約 40 分・12:45 到",must:false},
+    {d:5,t:"12:50",title:"橫濱 午餐＋逛街",tag:"午餐",type:"meal",note:"橫浜站周邊／みなとみらい\nランドマークプラザ・赤レンガ倉庫\n抓 1.5 小時",must:false},
+    {d:5,t:"14:20",title:"電車 → 東京 → 秋葉原取行李",tag:"電車",type:"train",note:"橫浜→東京：JR 東海道線 25 分（14:47 到）\n東京→秋葉原：山手線 4 分（14:55 到）\n飯店櫃檯取行李約 5–7 分",must:false},
+    {d:5,t:"15:10",title:"秋葉原 → 東京駅",tag:"電車",type:"train",note:"JR 山手線／京浜東北線 4 分\n15:15 抵東京駅",must:false},
+    {d:5,t:"15:20",title:"東京キャラクターストリート 採買",tag:"購物",type:"metro",addr:"東京駅一番街 B1・八重洲北口",note:"⚠️ 營業到 20:30，但我們只待到 16:10\nちいかわらんど／ポケモンストア\n伴手禮一次買齊（約 55 分・要快）\n16:10 前結帳",must:true},
+    {d:5,t:"16:15",title:"前往 NEX 月台",tag:"散步",type:"walk",note:"東京駅 総武線地下月台\n從八重洲地下街走約 8–10 分・16:23 前到月台\n帶行李走，務必留足時間",must:false},
+    {d:5,t:"16:33",title:"NEX 成田エクスプレス → 成田機場",tag:"電車",type:"train",note:"東京駅 16:33 發 → 空港第2ビル 17:27 著（54 分）\n全車指定席，記得先劃位\n16:33 這班 17:27 到・剛好 2 小時 43 分\n下一班 17:03 發 → 17:57 到（只剩 2 小時 13 分，太趕）",must:true},
+    {d:5,t:"17:30",title:"成田第二航廈 Check-in",tag:"飛機",type:"plane",addr:"1-1 古込，成田市，千葉縣",note:"星宇 JX805 20:10 起飛\n抵達 17:27・起飛前 2 小時 43 分（預留 2.5 小時）\n① 先辦登機＋託運（17:40–18:10）\n② 海關退稅在 3F 出發層櫃檯，旺季會排隊\n③ 過安檢後的免稅店是最後補貨點",must:true},
+    {d:5,t:"20:10",title:"✈️ 起飛回桃園",tag:"飛機",type:"plane",note:"JX805・23:20 抵桃園第一航廈",must:false}
+  ];
+
+  const TAGCOLOR = {
+    plane:"#A8D3E6", train:"#B9DAA5", metro:"#F2A497", bus:"#F6D27A",
+    walk:"#FFFCF6", rope:"#A8D3E6", meal:"#FFFCF6", event:"#F2A497", start:"#F6D27A"
+  };
+
+  /* ---------- 待辦 ---------- */
+  const TODOS = [
+    {group:"出發前確認", items:[
+      {id:"passport", text:"護照", hint:"效期需 6 個月以上"},
+      {id:"wallet", text:"信用卡、日幣", hint:"日幣先換現鈔，天空の鳥居協力金 100 円要零錢"},
+      {id:"clothes", text:"衣物、拖鞋、布鞋", hint:"12 月東京 5–12°C，河口湖清晨可能 0°C；神社石階多帶好走的鞋"},
+      {id:"power", text:"充電線、行動電源", hint:"行動電源只能手提，不能託運"}
+    ]},
+    {group:"抵達成田機場後", items:[
+      {id:"ticket", text:"換票 JR 新宿 → 河口湖 ×2", hint:"成田機場 JR 窗口換富士回遊 15 号 10:30 發・全車指定席"}
+    ]}
+  ];
+
+  const $ = (s,r)=> (r||document).querySelector(s);
+  const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  /* ---------- 倒數 ---------- */
+  const TARGET = new Date("2026-12-10T05:00:00+08:00").getTime();
+  const cd = {d:$("#cd-d"),h:$("#cd-h"),m:$("#cd-m"),s:$("#cd-s")};
+  const pad = n => String(n).padStart(2,"0");
+
+  function tick(){
+    const diff = TARGET - Date.now();
+    if (diff <= 0){
+      $("#cdLabel").textContent = "旅程進行中 / 已出發";
+      $("#cdGrid").innerHTML = '<div class="cd-done" style="grid-column:1/-1">おめでとう！出發啦 ✈️</div>';
+      clearInterval(timer);
+      return;
+    }
+    const sec = Math.floor(diff/1000);
+    cd.d.textContent = Math.floor(sec/86400);
+    cd.h.textContent = pad(Math.floor(sec%86400/3600));
+    cd.m.textContent = pad(Math.floor(sec%3600/60));
+    cd.s.textContent = pad(sec%60);
+  }
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null;
+  tick();
+  timer = setInterval(tick, reduce ? 60000 : 1000);
+
+  /* ---------- 行程渲染 ---------- */
+  const timeline = $("#timeline");
+  const themeBox = $("#dayTheme");
+
+  function renderDay(day, animate){
+    const meta = DAYS[day];
+    const items = PLANS.filter(p=>p.d===day);
+
+    themeBox.innerHTML =
+      '<span class="pill">Day ' + day + '</span>' +
+      '<span>' + esc(meta.date) + '　' + esc(meta.theme) + '</span>' +
+      '<span style="margin-left:auto">' + items.length + ' 個行程</span>';
+
+    timeline.innerHTML = items.map((p,i)=>{
+      const color = TAGCOLOR[p.type] || "#FFFCF6";
+      return (
+        '<div class="tl-item" style="--dot:'+color+';animation-delay:'+(reduce?0:Math.min(i*45,420))+'ms">' +
+          '<div class="card">' +
+            '<div class="row">' +
+              (p.t ? '<span class="time">'+esc(p.t)+'</span>' : '') +
+              '<h3>'+esc(p.title)+'</h3>' +
+              (p.must ? '<span class="must">必去</span>' : '') +
+              '<span class="tag" style="background:'+color+'">'+esc(p.tag)+'</span>' +
+            '</div>' +
+            (p.note ? '<p class="note">'+esc(p.note)+'</p>' : '') +
+            (p.addr ? '<p class="addr">'+esc(p.addr)+'</p>' : '') +
+            (p.addr ? '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.addr)+'">開啟地圖 ↗</a>' : '') +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    timeline.classList.toggle("anim", !!animate);
+    if (animate && !reduce){
+      // 重新觸發動畫
+      void timeline.offsetWidth;
+    }
+  }
+
+  document.querySelectorAll(".daytab").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const day = Number(btn.dataset.day);
+      document.querySelectorAll(".daytab").forEach(b=>b.setAttribute("aria-selected", String(b===btn)));
+      renderDay(day, true);
+    });
+  });
+
+  /* ---------- 待辦渲染 ---------- */
+  const STORE = "tokyo-trip-todo-v1";
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(STORE) || "{}"); }catch(e){ saved = {}; }
+
+  const list = $("#todoList");
+  list.innerHTML = TODOS.map(g=>
+    '<div class="todo-group">'+esc(g.group)+'</div>' +
+    g.items.map(t=>
+      '<label>' +
+        '<input type="checkbox" data-id="'+t.id+'"'+(saved[t.id]?" checked":"")+'>' +
+        '<span>'+esc(t.text)+(t.hint?'<span class="hint">'+esc(t.hint)+'</span>':'')+'</span>' +
+      '</label>'
+    ).join("")
+  ).join("") +
+  '<div class="todo-foot"><span id="todoCount"></span><button type="button" id="todoReset">重設</button></div>';
+
+  function refreshCount(){
+    const boxes = list.querySelectorAll('input[type="checkbox"]');
+    const done = [...boxes].filter(b=>b.checked).length;
+    $("#todoCount").textContent = "已完成 " + done + " / " + boxes.length;
+  }
+
+  list.addEventListener("change", e=>{
+    const box = e.target.closest('input[type="checkbox"]');
+    if (!box) return;
+    saved[box.dataset.id] = box.checked;
+    try{ localStorage.setItem(STORE, JSON.stringify(saved)); }catch(err){}
+    refreshCount();
+  });
+
+  $("#todoReset").addEventListener("click", ()=>{
+    saved = {};
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    list.querySelectorAll('input[type="checkbox"]').forEach(b=>{ b.checked = false; });
+    refreshCount();
+  });
+
+  refreshCount();
+
+  /* ---------- 刷卡 checklist ---------- */
+  const PAY_STORE = "tokyo-trip-pay-v1";
+  let paySaved = {};
+  try{ paySaved = JSON.parse(localStorage.getItem(PAY_STORE) || "{}"); }catch(e){ paySaved = {}; }
+  const PAY_DONE = { "pay-esun": true };
+  const payBoxes = document.querySelectorAll("#pay input[type=checkbox]");
+  payBoxes.forEach(b=>{
+    b.checked = (paySaved[b.dataset.id] !== undefined)
+      ? !!paySaved[b.dataset.id]
+      : !!PAY_DONE[b.dataset.id];
+  });
+  document.querySelector("#pay").addEventListener("change", e=>{
+    const box = e.target.closest('input[type="checkbox"]');
+    if (!box) return;
+    paySaved[box.dataset.id] = box.checked;
+    try{ localStorage.setItem(PAY_STORE, JSON.stringify(paySaved)); }catch(err){}
+  });
+
+  /* ---------- 選單高亮 ---------- */
+  const links = [...document.querySelectorAll(".nav a")];
+  const secs = links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if (!en.isIntersecting) return;
+      links.forEach(a=>a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+    });
+  }, {rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(s=>obs.observe(s));
+
+  /* ---------- 初始 ---------- */
+  renderDay(1, false);
+})();
+</script>
+</body>
+</html>
